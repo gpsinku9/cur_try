@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seedream Gemstone Processor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gemstone Image Processor</h1>
+      <p class="subtitle">Powered by Seedream Model 4</p>
+    </header>
+
+    <main>
+      <!-- Upload Section -->
+      <section class="upload-section" id="uploadSection">
+        <div class="upload-card">
+          <h2>Upload Your Gemstone Images</h2>
+          <p class="instructions">
+            Upload a ZIP file containing 3 images of your gemstone:<br>
+            <strong>Top View • Back View • Side View</strong>
+          </p>
+
+          <form id="uploadForm">
+            <div class="file-input-wrapper">
+              <input type="file" id="zipFile" accept=".zip" required>
+              <label for="zipFile" class="file-label">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span id="fileName">Choose ZIP File</span>
+              </label>
+            </div>
+
+            <div class="prompt-input-wrapper">
+              <label for="prompt">Editing Prompt</label>
+              <textarea
+                id="prompt"
+                rows="4"
+                placeholder="Describe how you want to edit your gemstone images...&#10;Example: Enhance the colors and increase brightness while maintaining natural appearance"
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" id="uploadBtn">
+              <span>Process Images</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Processing Section -->
+      <section class="processing-section hidden" id="processingSection">
+        <div class="processing-card">
+          <h2>Processing Your Images</h2>
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text" id="progressText">0%</p>
+          </div>
+          <p class="status-text" id="statusText">Initializing...</p>
+          <div class="rate-limit-info">
+            <small>Rate limit: 500 images/minute</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section hidden" id="resultsSection">
+        <div class="results-header">
+          <h2>Processed Images</h2>
+          <button class="btn-secondary" id="downloadAllBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download All as ZIP
+          </button>
+        </div>
+
+        <div class="images-grid" id="imagesGrid"></div>
+
+        <button class="btn-primary" id="processNewBtn">
+          Process New Images
+        </button>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Seedream Gemstone Processor | IPM Limit: 500</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
